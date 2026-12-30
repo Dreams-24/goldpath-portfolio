@@ -3,7 +3,7 @@
 Official interactive corporate portfolio web application for **Goldpath Management Limited** (RC: 9542195), a specialized Strategy Development and Support firm established to provide strategic consulting, industry-focused advisory services, specialized training development, and professional capacity-building solutions within the Nigerian Oil and Gas industry.
 
 ## 🌟 Live Demo
-[View Live Portfolio](https://goldpath-management.pages.dev) *(Deployable to Cloudflare Pages / Vercel / Netlify)*
+[View Live Portfolio](https://goldpath-portfolio.pages.dev) *(Deployed on Cloudflare Pages)*
 
 ---
 
