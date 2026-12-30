@@ -1,1457 +1,1091 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Goldpath Management Limited — Pathway to Business Excellence</title>
+  <meta name="description" content="GoldPath Management Limited — Strategy development, consulting, and professional capacity-building for Nigeria's oil and gas industry.">
+  <title>GoldPath Management Limited — Pathway to Business Excellence</title>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Sora', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#dce4ed',
+              200: '#b9c8db',
+              300: '#8fa6c4',
+              400: '#6483a9',
+              500: '#43648c',
+              600: '#304c6f',
+              700: '#223a57',
+              800: '#16273d',
+              900: '#0d1a2c',
+              950: '#081120',
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+              900: '#78350f',
+            },
+          },
+        },
+      },
+    };
+  </script>
 
   <style>
-    /* ============ CSS VARIABLES ============ */
-    :root {
-      --bg: #ffffff;
-      --fg: #1e293b;
-      --muted: #64748b;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --card: #f8fafc;
-      --border: #e2e8f0;
-      --sidebar-bg: #f1f5f9;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0f172a;
-      --fg: #f8fafc;
-      --muted: #94a3b8;
-      --card: #1e293b;
-      --border: #334155;
-      --sidebar-bg: #0f172a;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-size: clamp(1rem, 0.95vw + 0.5rem, 1.1rem);
-    }
+    /* ============ BASE ============ */
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
+      background: #ffffff;
+      color: #0d1a2c;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    img,
-    svg,
-    video {
-      max-width: 100%;
-      height: auto;
-      display: block;
+    ::selection {
+      background: #f59e0b;
+      color: #0d1a2c;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
+    /* ============ SCROLLBAR ============ */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f0f4f8; }
+    ::-webkit-scrollbar-thumb { background: #8fa6c4; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #43648c; }
+
+    /* ============ NAV ============ */
+    .nav-blur {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
-    a:hover {
-      color: var(--accent);
-    }
-
-    ul {
-      list-style: none;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font-family: inherit;
-      font-size: inherit;
-    }
-
-    /* ============ REDUCED MOTION ============ */
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* ============ NAVIGATION ============ */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    [data-theme="dark"] nav {
-      background: rgba(15, 23, 42, 0.9);
-    }
-
-    nav.scrolled {
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-      font-size: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo-accent {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    @media (max-width: 968px) {
-      .nav-links {
-        display: none;
-      }
-    }
-
-    .nav-links a {
+    .nav-link {
       position: relative;
-      color: var(--fg);
-      font-weight: 500;
-      transition: color 0.2s ease;
     }
 
-    .nav-links a::after {
+    .nav-link::after {
       content: '';
       position: absolute;
-      bottom: -4px;
+      bottom: -2px;
       left: 0;
       width: 0;
       height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
+      background: #f59e0b;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .nav-links a:hover::after {
+    .nav-link:hover::after,
+    .nav-link.active::after {
       width: 100%;
     }
 
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 500;
-      border-radius: 6px;
-      transition: background 0.2s ease, transform 0.1s ease;
+    /* ============ HERO ============ */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(13, 26, 44, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 26, 44, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
 
-    .nav-cta:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
+    .hero-glow {
+      background: radial-gradient(ellipse 50% 40% at 70% 20%, rgba(245, 158, 11, 0.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 40% 30% at 20% 80%, rgba(48, 76, 111, 0.08) 0%, transparent 60%);
     }
 
-    .nav-cta:focus-visible {
-      outline: 2px solid var(--fg);
-      outline-offset: 2px;
-    }
-
-    /* ============ HERO SECTION ============ */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 1.5rem 4rem;
+    /* ============ BUTTONS ============ */
+    .btn-primary {
       position: relative;
       overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    #hero::before {
+    .btn-primary::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: radial-gradient(ellipse 60% 40% at 30% 20%, rgba(217, 119, 6, 0.15) 0%, transparent 50%),
-                  radial-gradient(ellipse 50% 30% at 70% 80%, rgba(217, 119, 6, 0.08) 0%, transparent 50%);
-      pointer-events: none;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
-    .hero-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    @media (max-width: 968px) {
-      .hero-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
+    .btn-outline:hover {
+      background: #0d1a2c;
+      color: #ffffff;
+      border-color: #0d1a2c;
+      transform: translateY(-2px);
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      background: rgba(217, 119, 6, 0.1);
-      color: var(--accent);
-      font-size: 0.875rem;
-      font-weight: 500;
-      border-radius: 4px;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(217, 119, 6, 0.3);
+    /* ============ CARDS ============ */
+    .card-lift {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .hero-badge svg {
-      width: 16px;
-      height: 16px;
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -12px rgba(13, 26, 44, 0.15);
     }
 
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw + 1.5rem, 4rem);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero p {
-      font-size: 1.25rem;
-      color: var(--muted);
-      max-width: 520px;
-      margin-bottom: 2rem;
-    }
-
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    @media (max-width: 968px) {
-      .hero-ctas {
-        justify-content: center;
-      }
-    }
-
-    .btn {
-      padding: 0.875rem 1.75rem;
-      border-radius: 6px;
-      font-weight: 500;
-      font-size: 0.9375rem;
-      transition: all 0.2s ease;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--fg);
-      border: 2px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ============ TRUST BAR ============ */
-    #trust {
-      padding: 3rem 1.5rem;
-      background: var(--card);
-    }
-
-    .trust-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      justify-content: center;
-    }
-
-    .trust-logo {
-      width: 120px;
-      height: auto;
-      filter: grayscale(100%);
-      transition: filter 0.3s ease, transform 0.3s ease;
-    }
-
-    .trust-logo:hover {
-      filter: grayscale(0%);
-      transform: translateY(-4px);
-    }
-
-    /* ============ SPECIALIZATIONS ============ */
-    #specializations {
-      padding: 6rem 1.5rem;
-      background: var(--bg);
-    }
-
-    .section-header {
-      max-width: 1200px;
-      margin: 0 auto 4rem;
-      text-align: center;
-    }
-
-    .section-header h2 {
-      font-size: clamp(2rem, 4vw + 1.5rem, 2.75rem);
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .specs-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .spec-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
-      transition: all 0.3s ease;
+    .service-card {
       position: relative;
       overflow: hidden;
     }
 
-    .spec-card::before {
+    .service-card::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       height: 3px;
-      background: var(--accent);
+      background: linear-gradient(90deg, #f59e0b, #d97706);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.3s ease;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .spec-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-
-    .spec-card:hover::before {
+    .service-card:hover::before {
       transform: scaleX(1);
     }
 
-    .spec-card svg {
-      width: 40px;
-      height: 40px;
-      margin-bottom: 1rem;
-      stroke: var(--muted);
-      transition: stroke 0.3s ease;
+    .service-card .icon-box {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .spec-card:hover svg {
-      stroke: var(--accent);
-    }
-
-    .spec-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .spec-card p {
-      color: var(--muted);
-      font-size: 0.9375rem;
-    }
-
-    /* ============ APPROACH (Timeline) ============ */
-    #approach {
-      padding: 6rem 1.5rem;
-      background: var(--card);
-    }
-
-    .timeline {
-      max-width: 1200px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      top: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      height: 2px;
-      background: var(--border);
-    }
-
-    .timeline-step {
-      display: flex;
-      align-items: center;
-      padding: 1.5rem 0;
-      gap: 1.5rem;
-      width: 20%;
-    }
-
-    .timeline-step:nth-child(odd) {
-      text-align: right;
-    }
-
-    .timeline-step:nth-child(odd)::before {
-      left: auto;
-      right: 50%;
-    }
-
-    .timeline-step .step-number {
-      width: 40px;
-      height: 40px;
-      border: 2px solid var(--accent);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      flex-shrink: 0;
-      color: var(--accent);
-    }
-
-    .timeline-step .step-content {
-      max-width: 400px;
-    }
-
-    .timeline-step .step-content h3 {
-      font-size: 1.125rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .timeline-step .step-content p {
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    @media (max-width: 968px) {
-      .timeline-step {
-        width: 50%;
-      }
-      .timeline-step .step-number {
-        margin: 0 auto 0.5rem;
-        display: block;
-      }
-      .timeline-step:nth-child(odd) {
-        text-align: left;
-      }
-      .timeline-step:nth-child(odd)::before {
-        left: 50%;
-        right: auto;
-      }
-    }
-
-    /* ============ VALUE PROPOSITION ============ */
-    #value {
-      padding: 6rem 1.5rem;
-      background: var(--bg);
-    }
-
-    .value-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .value-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem;
-      transition: all 0.3s ease;
-    }
-
-    .value-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .value-card svg {
-      width: 32px;
-      height: 32px;
-      margin-bottom: 1rem;
-      stroke: var(--accent);
-    }
-
-    .value-card h3 {
-      font-size: 1.125rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .value-card p {
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    /* ============ TARGET CLIENTS ============ */
-    #clients {
-      padding: 6rem 1.5rem;
-      background: var(--card);
-    }
-
-    .accordion-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 0.75rem;
-      overflow: hidden;
-    }
-
-    .accordion-header {
-      padding: 1rem 1.25rem;
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--fg);
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .accordion-header:hover {
-      background: var(--sidebar-bg);
-    }
-
-    .accordion-header svg {
-      width: 16px;
-      height: 16px;
-      margin-left: 0.5rem;
-      transition: transform 0.3s ease;
-    }
-
-    .accordion-item.open .accordion-header svg {
-      transform: rotate(180deg);
-    }
-
-    .accordion-content {
-      padding: 0 1.25rem;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease-out, padding 0.3s ease;
-    }
-
-    .accordion-content p {
-      color: var(--muted);
-      font-size: 0.875rem;
-      line-height: 1.5;
-    }
-
-    /* ============ MAJOR CLIENTS ============ */
-    #major-clients {
-      padding: 6rem 1.5rem;
-      background: var(--bg);
-    }
-
-    .clients-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1.5rem;
-      justify-content: center;
-    }
-
-    .client-logo {
-      width: 100%;
-      height: auto;
-      filter: grayscale(100%);
-      opacity: 0.7;
-      transition: all 0.3s ease;
-    }
-
-    .client-logo:hover {
-      filter: grayscale(0%);
-      opacity: 1;
+    .service-card:hover .icon-box {
+      background: #f59e0b;
+      color: #ffffff;
       transform: scale(1.05);
     }
 
-    /* ============ CONTACT / CTA ============ */
-    #contact {
-      padding: 6rem 1.5rem;
-      background: linear-gradient(135deg, var(--card), var(--bg));
+    /* ============ APPROACH FLOW ============ */
+    .flow-step {
       position: relative;
     }
 
-    #contact::before {
-      content: '';
+    .flow-connector {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.15) 0%, transparent 50%);
+      top: 28px;
+      left: calc(50% + 40px);
+      right: calc(-50% + 40px);
+      height: 2px;
+      background: linear-gradient(90deg, #fde68a, #f59e0b);
+      z-index: 0;
     }
 
-    .contact-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    @media (max-width: 968px) {
-      .contact-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-    }
-
-    .contact-form {
-      max-width: 480px;
-    }
-
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.875rem 1rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--fg);
-      font-size: 1rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
-    }
-
-    .form-group textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    .form-group button {
-      width: 100%;
-    }
-
-    /* ============ FOOTER ============ */
-    footer {
-      padding: 3rem 1.5rem;
-      background: var(--sidebar-bg);
-    }
-
-    .footer-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 2fr repeat(3, 1fr);
-      gap: 2rem;
-    }
-
-    @media (max-width: 968px) {
-      .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-    }
-
-    .footer-about p {
-      color: var(--muted);
-      line-height: 1.8;
-      margin-top: 1rem;
-    }
-
-    .footer-links h4 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .footer-links ul {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      font-size: 0.875rem;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    .footer-bottom {
-      max-width: 1200px;
-      margin: 2rem auto 0;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    @media (max-width: 968px) {
-      .footer-bottom {
-        flex-direction: column;
-        gap: 1rem;
-      }
-    }
-
-    /* ============ MOBILE MENU ============ */
-    .mobile-menu-btn {
+    .flow-step:last-child .flow-connector {
       display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem;
     }
 
-    .mobile-menu-btn svg {
-      width: 24px;
-      height: 24px;
-      stroke: var(--fg);
-    }
-
-    @media (max-width: 968px) {
-      .mobile-menu-btn {
-        display: block;
+    @media (max-width: 1023px) {
+      .flow-connector {
+        left: 28px;
+        right: auto;
+        top: calc(100% - 28px);
+        width: 2px;
+        height: 40px;
+        background: linear-gradient(180deg, #fde68a, #f59e0b);
       }
-    }
-
-    .mobile-nav {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 60%;
-      max-width: 400px;
-      background: var(--bg);
-      padding: 3rem 1.5rem;
-      transform: translateX(100%);
-      transition: transform 0.3s ease;
-      z-index: 99;
-    }
-
-    .mobile-nav.open {
-      transform: translateX(0);
-    }
-
-    .mobile-nav-links {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .mobile-nav-links a {
-      font-size: 1.125rem;
-      color: var(--fg);
-    }
-
-    .mobile-cta {
-      margin-top: 1rem;
-      padding: 0.75rem 1.5rem;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-
-    /* ============ DARK/LIGHT TOGGLE ============ */
-    .theme-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      background: transparent;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .theme-toggle svg {
-      width: 20px;
-      height: 20px;
-      stroke: var(--muted);
-      transition: stroke 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
-      position: absolute;
-    }
-
-    .theme-toggle svg[data-lucide="sun"] {
-      opacity: 1;
-      transform: rotate(0deg) scale(1);
-    }
-
-    .theme-toggle svg[data-lucide="moon"] {
-      opacity: 0;
-      transform: rotate(-90deg) scale(0.8);
-    }
-
-    [data-theme="dark"] .theme-toggle svg[data-lucide="sun"] {
-      opacity: 0;
-      transform: rotate(90deg) scale(0.8);
-    }
-
-    [data-theme="dark"] .theme-toggle svg[data-lucide="moon"] {
-      opacity: 1;
-      transform: rotate(0deg) scale(1);
-    }
-
-    .theme-toggle:hover {
-      background: var(--card);
     }
 
     /* ============ SCROLL REVEAL ============ */
     .reveal {
       opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .reveal.active {
+    .reveal.revealed {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-stagger-1 { transition-delay: 0.1s; }
+    .reveal-stagger-2 { transition-delay: 0.2s; }
+    .reveal-stagger-3 { transition-delay: 0.3s; }
+    .reveal-stagger-4 { transition-delay: 0.4s; }
+    .reveal-stagger-5 { transition-delay: 0.5s; }
 
-    /* ============ UTILITIES ============ */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+    /* ============ STATS COUNTER ============ */
+    .stat-value {
+      font-variant-numeric: tabular-nums;
     }
 
-    .section-padding {
-      padding: 6rem 0;
+    /* ============ CLIENT LOGOS ============ */
+    .client-chip {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    .client-chip:hover {
+      background: #ffffff;
+      border-color: #f59e0b;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(13, 26, 44, 0.08);
     }
 
-    /* ============ LOADING ANIMATION ============ */
-    .loader {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+    /* ============ FORM ============ */
+    .form-input {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .loader.hidden {
-      opacity: 0;
-      visibility: hidden;
+    .form-input:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+      outline: none;
     }
 
-    .loader svg {
-      width: 40px;
-      height: 40px;
-      stroke: var(--accent);
+    .form-input::placeholder {
+      color: #8fa6c4;
+    }
+
+    /* ============ MARQUEE ============ */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* ============ REDUCED MOTION ============ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
-<body>
-  <!-- Loader -->
-  <div class="loader" id="loader">
-    <svg viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9.5" fill="none" stroke-width="1.5"/>
-      <path d="M12 2a10 10 0 1 0 0 20" fill="none"/>
-    </svg>
-  </div>
+<body class="font-body text-navy-900">
 
-  <!-- Navigation -->
-  <nav id="nav" data-theme="light">
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <svg data-lucide="briefcase" width="20" height="20" stroke-width="1.5"></svg>
-        <span class="logo-accent">Goldpath</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#specializations">Specializations</a></li>
-        <li><a href="#approach">Approach</a></li>
-        <li><a href="#value">Value</a></li>
-        <li><a href="#clients">Clients</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button class="nav-cta" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">
-          Engage Us
-          <svg data-lucide="arrow-down" width="12" height="12" stroke-width="1.5" style="margin-left: 0.25rem;"></svg>
-        </button>
-        <button class="theme-toggle" onclick="const html = document.documentElement; const current = html.getAttribute('data-theme'); html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', html.getAttribute('data-theme'));">
-          <svg data-lucide="sun" width="20" height="20" stroke-width="1.5"></svg>
-          <svg data-lucide="moon" width="20" height="20" stroke-width="1.5"></svg>
-        </button>
-        <button class="mobile-menu-btn" onclick="document.getElementById('mobileNav').classList.toggle('open')">
-          <svg data-lucide="menu" width="24" height="24" stroke-width="1.5"></svg>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-nav" id="mobileNav" data-theme="light">
-    <ul class="mobile-nav-links">
-      <li><a href="#hero">Home</a></li>
-      <li><a href="#specializations">Specializations</a></li>
-      <li><a href="#approach">Approach</a></li>
-      <li><a href="#value">Value</a></li>
-      <li><a href="#clients">Clients</a></li>
-    </ul>
-    <button class="mobile-cta" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">
-      Engage Us
-    </button>
-  </div>
-
-  <!-- Hero Section -->
-  <section id="hero">
-    <div class="hero-container">
-      <div>
-        <span class="hero-badge">
-          <svg data-lucide="star" width="16" height="16" stroke-width="1.5"></svg>
-          Strategy & Excellence
-        </span>
-        <h1>Pathway to <span>Business</span> Excellence</h1>
-        <p>GoldPath Management Limited delivers strategic consulting, specialized training, and professional development solutions that strengthen organizational capabilities, improve operational performance, and create sustainable value across Nigeria's oil and gas value chain.</p>
-        <div class="hero-ctas">
-          <button class="btn btn-primary">Request Proposal</button>
-          <button class="btn btn-secondary">View Capabilities</button>
-        </div>
-      </div>
-      <div class="reveal reveal-delay-1">
-        <div style="background: linear-gradient(135deg, var(--card), var(--bg)); padding: 3rem; border-radius: 16px; border: 1px solid var(--border);">
-          <svg data-lucide="building" width="120" height="120" style="color: var(--accent); margin: 0 auto 1rem; display: block;"></svg>
-          <h3 style="text-align: center; margin-bottom: 1rem;">37, Jimoh Balogun Street</h3>
-          <p style="text-align: center; color: var(--muted); font-size: 0.9375rem;">Off CMD Road, Ikosi-Magodo, Lagos State</p>
-          <p style="text-align: center; color: var(--muted); font-size: 0.9375rem;">Phone: 08037262222, 08053469237</p>
-          <p style="text-align: center; color: var(--muted); font-size: 0.9375rem;">E-mail: goldpath.ng@gmail.com</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Trust Bar -->
-  <section id="trust">
-    <div class="trust-container">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h120v40H0z'/%3E%3C/svg%3E" alt="Client" class="trust-logo" style="width: 100%; height: auto; filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h120v40H0z'/%3E%3C/svg%3E" alt="Client" class="trust-logo" style="width: 100%; height: auto; filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h120v40H0z'/%3E%3C/svg%3E" alt="Client" class="trust-logo" style="width: 100%; height: auto; filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h120v40H0z'/%3E%3C/svg%3E" alt="Client" class="trust-logo" style="width: 100%; height: auto; filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h120v40H0z'/%3E%3C/svg%3E" alt="Client" class="trust-logo" style="width: 100%; height: auto; filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h120v40H0z'/%3E%3C/svg%3E" alt="Client" class="trust-logo" style="width: 100%; height: auto; filter: grayscale(100%);" />
-    </div>
-  </section>
-
-  <!-- Specializations -->
-  <section id="specializations" class="section-padding">
-    <div class="section-header">
-      <h2>Core Areas of Specialization</h2>
-      <p>Our services are structured around the strategic, operational, technological, regulatory, and human capital requirements of the petroleum industry.</p>
-    </div>
-
-    <div class="specs-grid">
-      <article class="spec-card reveal">
-        <svg data-lucide="grid" width="40" height="40"></svg>
-        <h3>Strategy Development and Management Support</h3>
-        <p>Corporate and business strategy development, strategic planning, implementation, and performance assessment, business transformation and organizational restructuring support.</p>
-      </article>
-
-      <article class="spec-card reveal reveal-delay-1">
-        <svg data-lucide="cpu" width="40" height="40"></svg>
-        <h3>Oil & Gas Sector Capacity Development</h3>
-        <p>Specialized professional training programmes for regulatory institutions, government agencies, indigenous operators, international oil companies, and service providers.</p>
-      </article>
-
-      <article class="spec-card reveal reveal-delay-2">
-        <svg data-lucide="trending-up" width="40" height="40"></svg>
-        <h3>Data Analytics, AI & Digital Transformation</h3>
-        <p>Advanced data analytics, AI applications, big data management, predictive analytics, digital transformation and technology adoption.</p>
-      </article>
-
-      <article class="spec-card reveal reveal-delay-3">
-        <svg data-lucide="shield" width="40" height="40"></svg>
-        <h3>Cybersecurity & Cyber Resilience</h3>
-        <p>Cyber risk assessment, industrial control systems security, SCADA security, critical infrastructure protection, and cyber threat intelligence.</p>
-      </article>
-
-      <article class="spec-card reveal reveal-delay-4">
-        <svg data-lucide="folder" width="40" height="40"></svg>
-        <h3>Regulatory Awareness, Governance & Compliance</h3>
-        <p>Petroleum Industry Act (PIA) 2021, regulatory frameworks, governance and institutional responsibilities, compliance and reporting obligations.</p>
-      </article>
-
-      <article class="spec-card reveal reveal-delay-5">
-        <svg data-lucide="zap" width="40" height="40"></svg>
-        <h3>Operational Efficiency & Organizational Performance</h3>
-        <p>Organizational performance assessment, operational efficiency and productivity improvement, business process review and optimization.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Approach -->
-  <section id="approach" class="section-padding">
-    <div class="section-header">
-      <h2>Our Approach to Service Delivery</h2>
-      <p>We follow a structured five-stage process to deliver practical, measurable results for every client engagement.</p>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-step reveal">
-        <div class="step-number">1</div>
-        <div class="step-content">
-          <h3>Needs Assessment &amp; Strategic Diagnosis</h3>
-          <p>Understanding your organizational structure, strategic priorities, and capacity requirements through comprehensive analysis.</p>
-        </div>
-      </div>
-
-      <div class="timeline-step reveal reveal-delay-1">
-        <div class="step-number">2</div>
-        <div class="step-content">
-          <h3>Solution Design &amp; Programme Development</h3>
-          <p>Developing client-specific consulting and training programmes rather than generic solutions.</p>
-        </div>
-      </div>
-
-      <div class="timeline-step reveal reveal-delay-2">
-        <div class="step-number">3</div>
-        <div class="step-content">
-          <h3>Expert Coordination &amp; Delivery</h3>
-          <p>Coordinating experienced consultants, facilitators, and industry specialists with relevant knowledge and practical experience.</p>
-        </div>
-      </div>
-
-      <div class="timeline-step reveal reveal-delay-3">
-        <div class="step-number">4</div>
-        <div class="step-content">
-          <h3>Implementation &amp; Institutional Support</h3>
-          <p>Supporting implementation and building internal capabilities for sustainable outcomes.</p>
-        </div>
-      </div>
-
-      <div class="timeline-step reveal reveal-delay-4">
-        <div class="step-number">5</div>
-        <div class="step-content">
-          <h3>Evaluation &amp; Performance Improvement</h3>
-          <p>Measuring outcomes, assessing impact, and developing continuous improvement pathways.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Value Proposition -->
-  <section id="value" class="section-padding">
-    <div class="section-header">
-      <h2>Our Value Proposition</h2>
-      <p>GoldPath Management Limited distinguishes itself through commitment to delivering specialized, relevant, and results-oriented solutions for the petroleum industry.</p>
-    </div>
-
-    <div class="value-grid">
-      <article class="value-card reveal">
-        <svg data-lucide="star" width="32" height="32" style="color: var(--accent); margin: 0 auto 1rem; display: block;"></svg>
-        <h3>Industry Specialization</h3>
-        <p>Focused understanding of the strategic, operational, regulatory, and technological dynamics of the oil and gas industry.</p>
-      </article>
-
-      <article class="value-card reveal reveal-delay-1">
-        <svg data-lucide="lightbulb" width="32" height="32" style="color: var(--accent); margin: 0 auto 1rem; display: block;"></svg>
-        <h3>Strategic Thinking</h3>
-        <p>Approaching organizational challenges from a strategic perspective, ensuring interventions support broader institutional and business objectives.</p>
-      </article>
-
-      <article class="value-card reveal reveal-delay-2">
-        <svg data-lucide="sliders" width="32" height="32" style="color: var(--accent); margin: 0 auto 1rem; display: block;"></svg>
-        <h3>Customized Solutions</h3>
-        <p>Client-specific consulting and training programmes rather than generic solutions.</p>
-      </article>
-
-      <article class="value-card reveal reveal-delay-3">
-        <svg data-lucide="users" width="32" height="32" style="color: var(--accent); margin: 0 auto 1rem; display: block;"></svg>
-        <h3>Professional Expertise</h3>
-        <p>Experienced consultants, facilitators, and industry specialists with relevant knowledge and practical experience.</p>
-      </article>
-
-      <article class="value-card reveal reveal-delay-4">
-        <svg data-lucide="globe" width="32" height="32" style="color: var(--accent); margin: 0 auto 1rem; display: block;"></svg>
-        <h3>Global Best Practices</h3>
-        <p>Internationally recognized standards, contemporary management approaches, and globally relevant professional development frameworks.</p>
-      </article>
-
-      <article class="value-card reveal reveal-delay-5">
-        <svg data-lucide="shield" width="32" height="32" style="color: var(--accent); margin: 0 auto 1rem; display: block;"></svg>
-        <h3>Innovation &amp; Technology</h3>
-        <p>AI, data analytics, digital transformation, and cybersecurity in the future of the petroleum industry.</p>
-      </article>
-
-      <article class="value-card reveal reveal-delay-6">
-        <svg data-lucide="check-seal" width="32" height="32" style="color: var(--accent); margin: 0 auto 1rem; display: block;"></svg>
-        <h3>Results-Oriented Delivery</h3>
-        <p>Practical knowledge, measurable outcomes, institutional development, and sustainable performance improvement.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Target Clients -->
-  <section id="clients" class="section-padding">
-    <div class="section-header">
-      <h2>Target Clients and Industry Stakeholders</h2>
-      <p>Professional support to organizations and stakeholders operating within or connected to the petroleum industry.</p>
-    </div>
-
-    <div class="accordion-item" onclick="this.classList.toggle('open')">
-      <button class="accordion-header">
-        <svg data-lucide="menu" width="16" height="16" stroke-width="1.5"></svg>
-        Federal Government Agencies &amp; Petroleum Sector Institutions
-      </button>
-      <div class="accordion-content">
-        <p>We support federal agencies and sector institutions in strengthening strategic capabilities, improving workforce competence, and embracing technological innovation for enhanced operational and regulatory performance.</p>
-      </div>
-    </div>
-
-    <div class="accordion-item" onclick="this.classList.toggle('open')">
-      <button class="accordion-header">
-        <svg data-lucide="menu" width="16" height="16" stroke-width="1.5"></svg>
-        Regulatory Authorities &amp; Government Establishments
-      </button>
-      <div class="accordion-content">
-        <p>Our programmes improve regulatory awareness and strengthen institutional compliance capabilities for authorities governing upstream, midstream, and downstream operations.</p>
-      </div>
-    </div>
-
-    <div class="accordion-item" onclick="this.classList.toggle('open')">
-      <button class="accordion-header">
-        <svg data-lucide="menu" width="16" height="16" stroke-width="1.5"></svg>
-        Oil & Gas Companies
-      </button>
-      <div class="accordion-content">
-        <p>Servicing national and international oil companies, indigenous exploration and production companies, midstream transportation firms, and downstream distribution and marketing companies.</p>
-      </div>
-    </div>
-
-    <div class="accordion-item" onclick="this.classList.toggle('open')">
-      <button class="accordion-header">
-        <svg data-lucide="menu" width="16" height="16" stroke-width="1.5"></svg>
-        Service &amp; Investment Companies
-      </button>
-      <div class="accordion-content">
-        <p>Supporting oilfield service companies, technical service providers, infrastructure companies, and energy investment firms across the petroleum value chain.</p>
-      </div>
-    </div>
-
-    <div class="accordion-item" onclick="this.classList.toggle('open')">
-      <button class="accordion-header">
-        <svg data-lucide="menu" width="16" height="16" stroke-width="1.5"></svg>
-        Professional &amp; Development Organizations
-      </button>
-      <div class="accordion-content">
-        <p>Working with professional institutions and industry development organizations seeking to enhance competence and drive sustainable value creation.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Major Clients -->
-  <section id="major-clients" class="section-padding">
-    <div class="section-header">
-      <h2>Major Clients</h2>
-      <p>Trusted by leading institutions across Nigeria's petroleum industry.</p>
-    </div>
-
-    <div class="clients-grid">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40' viewBox='0 0 140 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h140v40H0z'/%3E%3C/svg%3E" alt="NUPRC" class="client-logo" style="filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40' viewBox='0 0 140 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h140v40H0z'/%3E%3C/svg%3E" alt="NMDPRA" class="client-logo" style="filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40' viewBox='0 0 140 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h140v40H0z'/%3E%3C/svg%3E" alt="NNPCL" class="client-logo" style="filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40' viewBox='0 0 140 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h140v40H0z'/%3E%3C/svg%3E" alt="WalterSmith" class="client-logo" style="filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40' viewBox='0 0 140 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h140v40H0z'/%3E%3C/svg%3E" alt="First E&P" class="client-logo" style="filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40' viewBox='0 0 140 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h140v40H0z'/%3E%3C/svg%3E" alt="Dangote" class="client-logo" style="filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40' viewBox='0 0 140 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h140v40H0z'/%3E%3C/svg%3E" alt="Chevron" class="client-logo" style="filter: grayscale(100%);" />
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='40' viewBox='0 0 140 40'%3E%3Cfilter id='grayscale'%3E%3CfeGrayscale%3E%3C/filter%3E%3Cpath fill='%2364748b' d='M0 0h140v40H0z'/%3E%3C/svg%3E" alt="SAPETRO" class="client-logo" style="filter: grayscale(100%);" />
-    </div>
-  </section>
-
-  <!-- Contact / CTA -->
-  <section id="contact">
-    <div class="contact-container">
-      <div class="contact-form">
-        <h2>Engage GoldPath Management Limited</h2>
-        <p>We'd love to hear about your organization's strategic needs. Share a few details and we'll respond within 48 hours.</p>
-        <form onsubmit="event.preventDefault(); alert('Thank you! We\'ll review your submission and respond within 48 hours.');">
-          <div class="form-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required>
+  <!-- ============ NAVIGATION ============ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 nav-blur border-b border-navy-100">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-navy-900 flex items-center justify-center group-hover:bg-gold-600 transition-colors duration-300">
+            <i data-lucide="compass" class="w-5 h-5 text-gold-400 group-hover:text-white transition-colors duration-300"></i>
           </div>
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="you@organization.com" required>
+          <div class="leading-none">
+            <span class="font-display font-700 text-lg font-bold text-navy-900 block">GoldPath</span>
+            <span class="text-[10px] text-navy-400 tracking-widest uppercase font-medium">Management Ltd</span>
           </div>
-          <div class="form-group">
-            <label for="organization">Organization</label>
-            <input type="text" id="organization" name="organization" placeholder="Your organization" required>
-          </div>
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" placeholder="Brief description of your needs" required>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell us about your strategic consulting, training, or digital transformation needs..."></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit">Send Message</button>
-        </form>
-      </div>
-
-      <div>
-        <h3>Quick Contact</h3>
-        <ul style="color: var(--muted); line-height: 1.8;">
-          <li>📍 37, Jimoh Balogun Street</li>
-          <li>Off CMD Road, Ikosi-Magodo</li>
-          <li>Lagos State, Nigeria</li>
-          <li>📞 08037262222, 08053469237</li>
-          <li>✉️ goldpath.ng@gmail.com</li>
-        </ul>
-        <p style="margin-top: 1.5rem; font-size: 0.875rem; color: var(--muted);">RC No: 9542195</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-container">
-      <div>
-        <a href="#" class="logo">
-          <svg data-lucide="briefcase" width="20" height="20" stroke-width="1.5"></svg>
-          <span class="logo-accent">Goldpath</span>
         </a>
-        <p style="color: var(--muted); margin-top: 1rem; line-height: 1.8;">We develop strategies. We build capabilities. We support transformation. We create pathways to business excellence.</p>
-      </div>
 
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#specializations">Specializations</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#value">Value Proposition</a></li>
-          <li><a href="#clients">Clients</a></li>
+        <!-- Desktop Links -->
+        <ul class="hidden lg:flex items-center gap-8">
+          <li><a href="#about" class="nav-link text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors">About</a></li>
+          <li><a href="#services" class="nav-link text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors">Services</a></li>
+          <li><a href="#clients" class="nav-link text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors">Clients</a></li>
+          <li><a href="#approach" class="nav-link text-sm font-medium text-navy-600 hover:text-navy-900 transition-colors">Approach</a></li>
         </ul>
-      </div>
 
-      <div>
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#">Strategy Development</a></li>
-          <li><a href="#">Capacity Development</a></li>
-          <li><a href="#">Data Analytics &amp; AI</a></li>
-          <li><a href="#">Cybersecurity</a></li>
-          <li><a href="#">Regulatory Compliance</a></li>
-        </ul>
-      </div>
+        <!-- CTA -->
+        <div class="hidden lg:block">
+          <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 bg-gold-500 text-white text-sm font-semibold rounded-lg hover:bg-gold-600">
+            Engage Us
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
 
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li>📍 Lagos State, Nigeria</li>
-          <li>📞 08037262222</li>
-          <li>✉️ goldpath.ng@gmail.com</li>
-        </ul>
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-navy-50 transition-colors" aria-label="Open menu">
+          <i data-lucide="menu" class="w-6 h-6 text-navy-700"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden hidden border-t border-navy-100 bg-white">
+      <div class="px-6 py-4 space-y-1">
+        <a href="#about" class="block px-3 py-2.5 rounded-lg text-navy-700 font-medium hover:bg-navy-50 transition-colors">About</a>
+        <a href="#services" class="block px-3 py-2.5 rounded-lg text-navy-700 font-medium hover:bg-navy-50 transition-colors">Services</a>
+        <a href="#clients" class="block px-3 py-2.5 rounded-lg text-navy-700 font-medium hover:bg-navy-50 transition-colors">Clients</a>
+        <a href="#approach" class="block px-3 py-2.5 rounded-lg text-navy-700 font-medium hover:bg-navy-50 transition-colors">Approach</a>
+        <a href="#contact" class="block mt-2 px-3 py-2.5 rounded-lg bg-gold-500 text-white font-semibold text-center hover:bg-gold-600 transition-colors">Engage Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden hero-grid-bg">
+    <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 w-full">
+      <div class="max-w-3xl">
+        <!-- Badge -->
+        <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 bg-gold-50 border border-gold-200 rounded-full mb-8">
+          <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+          <span class="text-xs font-semibold text-gold-700 tracking-wide uppercase">Nigeria's Oil & Gas Strategy Partner</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="reveal reveal-stagger-1 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-navy-900 mb-6">
+          Pathway to
+          <span class="relative inline-block">
+            <span class="relative z-10 text-gold-600">Business</span>
+            <svg class="absolute -bottom-2 left-0 w-full h-3 text-gold-300" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
+              <path d="M2 9C50 3 150 3 198 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Excellence
+        </h1>
+
+        <!-- Mission -->
+        <p class="reveal reveal-stagger-2 text-lg lg:text-xl text-navy-500 leading-relaxed max-w-2xl mb-10">
+          We deliver strategic consulting, specialized training, and professional capacity-building that strengthens organizations across Nigeria's petroleum value chain — Upstream, Midstream, and Downstream.
+        </p>
+
+        <!-- CTAs -->
+        <div class="reveal reveal-stagger-3 flex flex-col sm:flex-row gap-4 mb-16">
+          <a href="#services" class="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 bg-navy-900 text-white font-semibold rounded-xl hover:bg-navy-800 text-base">
+            Explore Services
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a href="#contact" class="btn-outline inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-navy-200 text-navy-900 font-semibold rounded-xl text-base">
+            Contact Us
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="reveal reveal-stagger-4 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-navy-400">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-gold-500"></i>
+            <span>RC No: 9542195</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-gold-500"></i>
+            <span>Lagos State, Nigeria</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="building-2" class="w-4 h-4 text-gold-500"></i>
+            <span>Est. from GoldPath Nigeria Ventures</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <span>2024 Goldpath Management Limited. All rights reserved.</span>
-      <span>RC No: 9542195</span>
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 text-navy-300">
+      <span class="text-xs font-medium tracking-widest uppercase">Scroll</span>
+      <div class="w-6 h-10 border-2 border-navy-200 rounded-full flex justify-center pt-2">
+        <div class="w-1 h-3 bg-gold-500 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLIENTS STRIP ============ -->
+  <section id="clients" class="py-16 bg-navy-900 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="text-xs font-semibold tracking-widest uppercase text-navy-300 mb-3">Trusted by Industry Leaders</p>
+        <div class="w-12 h-0.5 bg-gold-500 mx-auto"></div>
+      </div>
+
+      <!-- Logo Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div class="client-chip flex items-center justify-center px-6 py-5 bg-navy-800/50 border border-navy-700 rounded-xl">
+          <span class="font-display font-bold text-navy-200 text-sm tracking-wide">NUPRC</span>
+        </div>
+        <div class="client-chip flex items-center justify-center px-6 py-5 bg-navy-800/50 border border-navy-700 rounded-xl">
+          <span class="font-display font-bold text-navy-200 text-sm tracking-wide">NMDPRA</span>
+        </div>
+        <div class="client-chip flex items-center justify-center px-6 py-5 bg-navy-800/50 border border-navy-700 rounded-xl">
+          <span class="font-display font-bold text-navy-200 text-sm tracking-wide">NNPCL</span>
+        </div>
+        <div class="client-chip flex items-center justify-center px-6 py-5 bg-navy-800/50 border border-navy-700 rounded-xl">
+          <span class="font-display font-bold text-navy-200 text-sm tracking-wide">Chevron</span>
+        </div>
+        <div class="client-chip flex items-center justify-center px-6 py-5 bg-navy-800/50 border border-navy-700 rounded-xl">
+          <span class="font-display font-bold text-navy-200 text-sm tracking-wide">Dangote</span>
+        </div>
+        <div class="client-chip flex items-center justify-center px-6 py-5 bg-navy-800/50 border border-navy-700 rounded-xl">
+          <span class="font-display font-bold text-navy-200 text-sm tracking-wide">SAPETRO</span>
+        </div>
+        <div class="client-chip flex items-center justify-center px-6 py-5 bg-navy-800/50 border border-navy-700 rounded-xl">
+          <span class="font-display font-bold text-navy-200 text-sm tracking-wide">First E&P</span>
+        </div>
+        <div class="client-chip flex items-center justify-center px-6 py-5 bg-navy-800/50 border border-navy-700 rounded-xl">
+          <span class="font-display font-bold text-navy-200 text-sm tracking-wide">WalterSmith</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Content -->
+        <div>
+          <div class="reveal inline-flex items-center gap-2 px-3 py-1 bg-navy-50 border border-navy-100 rounded-full mb-6">
+            <span class="text-xs font-semibold text-navy-600 tracking-wide uppercase">About GoldPath</span>
+          </div>
+
+          <h2 class="reveal reveal-stagger-1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-navy-900 leading-tight mb-6">
+            Specialized strategy for Nigeria's
+            <span class="text-gold-600">petroleum industry</span>
+          </h2>
+
+          <p class="reveal reveal-stagger-2 text-lg text-navy-500 leading-relaxed mb-6">
+            GoldPath Management Limited is a specialized Strategy Development and Support firm providing strategic consulting, industry-focused advisory services, specialized training development, and professional capacity-building solutions within the Nigerian Oil and Gas industry.
+          </p>
+
+          <p class="reveal reveal-stagger-3 text-navy-500 leading-relaxed mb-8">
+            With clear understanding of the complexities, operational demands, regulatory environment, and technological transformations shaping the global petroleum industry, we deliver strategic solutions that strengthen institutional capabilities, improve operational efficiency, and support sustainable business growth.
+          </p>
+
+          <div class="reveal reveal-stagger-4 flex items-center gap-4">
+            <div class="flex -space-x-3">
+              <div class="w-10 h-10 rounded-full bg-navy-200 border-2 border-white flex items-center justify-center">
+                <i data-lucide="briefcase" class="w-4 h-4 text-navy-600"></i>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-gold-100 border-2 border-white flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-gold-600"></i>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-navy-100 border-2 border-white flex items-center justify-center">
+                <i data-lucide="shield" class="w-4 h-4 text-navy-500"></i>
+              </div>
+            </div>
+            <p class="text-sm text-navy-400 font-medium">
+              Strategy &bull; Training &bull; Advisory
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Stats Grid -->
+        <div class="grid grid-cols-2 gap-6">
+          <div class="reveal card-lift bg-navy-50 border border-navy-100 rounded-2xl p-8 text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-navy-900 flex items-center justify-center">
+              <i data-lucide="layers" class="w-6 h-6 text-gold-400"></i>
+            </div>
+            <p class="stat-value font-display text-4xl font-bold text-navy-900 mb-1" data-count="3">0</p>
+            <p class="text-sm font-medium text-navy-400">Value Chain Segments</p>
+            <p class="text-xs text-navy-300 mt-1">Upstream &bull; Midstream &bull; Downstream</p>
+          </div>
+
+          <div class="reveal reveal-stagger-1 card-lift bg-navy-50 border border-navy-100 rounded-2xl p-8 text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-navy-900 flex items-center justify-center">
+              <i data-lucide="building" class="w-6 h-6 text-gold-400"></i>
+            </div>
+            <p class="stat-value font-display text-4xl font-bold text-navy-900 mb-1" data-count="8">0</p>
+            <p class="text-sm font-medium text-navy-400">Major Clients</p>
+            <p class="text-xs text-navy-300 mt-1">Regulators & IOCs</p>
+          </div>
+
+          <div class="reveal reveal-stagger-2 card-lift bg-navy-50 border border-navy-100 rounded-2xl p-8 text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-navy-900 flex items-center justify-center">
+              <i data-lucide="target" class="w-6 h-6 text-gold-400"></i>
+            </div>
+            <p class="stat-value font-display text-4xl font-bold text-navy-900 mb-1" data-count="6">0</p>
+            <p class="text-sm font-medium text-navy-400">Core Specializations</p>
+            <p class="text-xs text-navy-300 mt-1">Strategy to Cybersecurity</p>
+          </div>
+
+          <div class="reveal reveal-stagger-3 card-lift bg-navy-50 border border-navy-100 rounded-2xl p-8 text-center">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-navy-900 flex items-center justify-center">
+              <i data-lucide="award" class="w-6 h-6 text-gold-400"></i>
+            </div>
+            <p class="stat-value font-display text-4xl font-bold text-navy-900 mb-1" data-count="5">0</p>
+            <p class="text-sm font-medium text-navy-400">Stage Delivery Model</p>
+            <p class="text-xs text-navy-300 mt-1">Assessment to Evaluation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="py-24 lg:py-32 bg-navy-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="reveal inline-flex items-center gap-2 px-3 py-1 bg-white border border-navy-100 rounded-full mb-6">
+          <span class="text-xs font-semibold text-navy-600 tracking-wide uppercase">Our Services</span>
+        </div>
+        <h2 class="reveal reveal-stagger-1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-navy-900 mb-6">
+          Core Areas of Specialization
+        </h2>
+        <p class="reveal reveal-stagger-2 text-lg text-navy-500 leading-relaxed">
+          Structured around the strategic, operational, technological, regulatory, and human capital requirements of the petroleum industry.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Strategy -->
+        <article class="reveal service-card card-lift bg-white border border-navy-100 rounded-2xl p-8">
+          <div class="icon-box w-14 h-14 rounded-xl bg-navy-50 flex items-center justify-center mb-6 text-navy-700">
+            <i data-lucide="compass" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Strategy Development & Management Support</h3>
+          <p class="text-navy-500 text-sm leading-relaxed mb-5">
+            Corporate and business strategy development, strategic planning and implementation, business transformation, and organizational restructuring support.
+          </p>
+          <ul class="space-y-2 text-sm text-navy-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Strategic planning & performance assessment
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Business growth & sustainability strategies
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Strategy execution, monitoring & evaluation
+            </li>
+          </ul>
+        </article>
+
+        <!-- 2. Capacity Development -->
+        <article class="reveal reveal-stagger-1 service-card card-lift bg-white border border-navy-100 rounded-2xl p-8">
+          <div class="icon-box w-14 h-14 rounded-xl bg-navy-50 flex items-center justify-center mb-6 text-navy-700">
+            <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Oil & Gas Capacity Development</h3>
+          <p class="text-navy-500 text-sm leading-relaxed mb-5">
+            Specialized professional training programmes for regulatory institutions, government agencies, indigenous operators, and international oil companies.
+          </p>
+          <ul class="space-y-2 text-sm text-navy-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              PIA 2021 awareness & implementation
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Petroleum economics & investment management
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Risk management & operational excellence
+            </li>
+          </ul>
+        </article>
+
+        <!-- 3. Data/AI -->
+        <article class="reveal reveal-stagger-2 service-card card-lift bg-white border border-navy-100 rounded-2xl p-8">
+          <div class="icon-box w-14 h-14 rounded-xl bg-navy-50 flex items-center justify-center mb-6 text-navy-700">
+            <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Data Analytics, AI & Digital Transformation</h3>
+          <p class="text-navy-500 text-sm leading-relaxed mb-5">
+            Advanced data analytics, AI applications, and digital transformation support for improved decision-making and operational visibility.
+          </p>
+          <ul class="space-y-2 text-sm text-navy-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Business intelligence & predictive analytics
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              AI applications in petroleum industry
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Data-driven asset management
+            </li>
+          </ul>
+        </article>
+
+        <!-- 4. Cybersecurity -->
+        <article class="reveal service-card card-lift bg-white border border-navy-100 rounded-2xl p-8">
+          <div class="icon-box w-14 h-14 rounded-xl bg-navy-50 flex items-center justify-center mb-6 text-navy-700">
+            <i data-lucide="shield" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Cybersecurity & Cyber Resilience</h3>
+          <p class="text-navy-500 text-sm leading-relaxed mb-5">
+            Cyber risk assessment, industrial control systems security, SCADA security, and critical infrastructure protection capabilities.
+          </p>
+          <ul class="space-y-2 text-sm text-navy-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              ICS & OT security awareness
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Cyber threat intelligence & incident response
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Business continuity & cyber resilience
+            </li>
+          </ul>
+        </article>
+
+        <!-- 5. Regulatory -->
+        <article class="reveal reveal-stagger-1 service-card card-lift bg-white border border-navy-100 rounded-2xl p-8">
+          <div class="icon-box w-14 h-14 rounded-xl bg-navy-50 flex items-center justify-center mb-6 text-navy-700">
+            <i data-lucide="scale" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Regulatory Awareness, Governance & Compliance</h3>
+          <p class="text-navy-500 text-sm leading-relaxed mb-5">
+            PIA 2021, regulatory frameworks, governance and institutional responsibilities, compliance and reporting obligations.
+          </p>
+          <ul class="space-y-2 text-sm text-navy-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Upstream, Midstream & Downstream frameworks
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              EHSS & risk-based regulatory oversight
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Corporate governance & accountability
+            </li>
+          </ul>
+        </article>
+
+        <!-- 6. Operations -->
+        <article class="reveal reveal-stagger-2 service-card card-lift bg-white border border-navy-100 rounded-2xl p-8">
+          <div class="icon-box w-14 h-14 rounded-xl bg-navy-50 flex items-center justify-center mb-6 text-navy-700">
+            <i data-lucide="settings" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-3">Operational Efficiency & Performance</h3>
+          <p class="text-navy-500 text-sm leading-relaxed mb-5">
+            Organizational performance assessment, operational efficiency improvement, business process review and optimization.
+          </p>
+          <ul class="space-y-2 text-sm text-navy-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Performance management systems
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Human capital development
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-gold-500 mt-0.5 shrink-0"></i>
+              Organizational development & change management
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APPROACH ============ -->
+  <section id="approach" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <div class="reveal inline-flex items-center gap-2 px-3 py-1 bg-navy-50 border border-navy-100 rounded-full mb-6">
+          <span class="text-xs font-semibold text-navy-600 tracking-wide uppercase">Our Approach</span>
+        </div>
+        <h2 class="reveal reveal-stagger-1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-navy-900 mb-6">
+          The 5-Stage Delivery Model
+        </h2>
+        <p class="reveal reveal-stagger-2 text-lg text-navy-500 leading-relaxed">
+          We don't adopt a generic approach. Every engagement follows a structured, client-specific process.
+        </p>
+      </div>
+
+      <!-- Flow Steps -->
+      <div class="grid lg:grid-cols-5 gap-8 lg:gap-4">
+        <!-- Step 1 -->
+        <div class="reveal flow-step text-center lg:text-left">
+          <div class="relative inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-900 mb-6 z-10">
+            <span class="font-display text-xl font-bold text-gold-400">01</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Needs Assessment</h3>
+          <p class="text-sm text-navy-500 leading-relaxed">
+            Strategic diagnosis of your organizational structure, priorities, and capacity requirements.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reveal reveal-stagger-1 flow-step text-center lg:text-left">
+          <div class="relative inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-900 mb-6 z-10">
+            <span class="font-display text-xl font-bold text-gold-400">02</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Solution Design</h3>
+          <p class="text-sm text-navy-500 leading-relaxed">
+            Client-specific programme development — never generic, off-the-shelf solutions.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="reveal reveal-stagger-2 flow-step text-center lg:text-left">
+          <div class="relative inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-900 mb-6 z-10">
+            <span class="font-display text-xl font-bold text-gold-400">03</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Expert Delivery</h3>
+          <p class="text-sm text-navy-500 leading-relaxed">
+            Coordination of experienced consultants, facilitators, and industry specialists.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="reveal reveal-stagger-3 flow-step text-center lg:text-left">
+          <div class="relative inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy-900 mb-6 z-10">
+            <span class="font-display text-xl font-bold text-gold-400">04</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Implementation</h3>
+          <p class="text-sm text-navy-500 leading-relaxed">
+            Institutional support during rollout, building internal capabilities for sustainable outcomes.
+          </p>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="reveal reveal-stagger-4 flow-step text-center lg:text-left">
+          <div class="relative inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gold-500 mb-6 z-10">
+            <span class="font-display text-xl font-bold text-white">05</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Evaluation</h3>
+          <p class="text-sm text-navy-500 leading-relaxed">
+            Measuring outcomes, assessing impact, and developing continuous improvement pathways.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / CTA ============ -->
+  <section id="contact" class="py-24 lg:py-32 bg-navy-900 relative overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <!-- Left: Info -->
+        <div>
+          <div class="reveal inline-flex items-center gap-2 px-3 py-1 bg-navy-800 border border-navy-700 rounded-full mb-6">
+            <span class="text-xs font-semibold text-gold-400 tracking-wide uppercase">Get In Touch</span>
+          </div>
+
+          <h2 class="reveal reveal-stagger-1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6">
+            Let's build your
+            <span class="text-gold-400">pathway to excellence</span>
+          </h2>
+
+          <p class="reveal reveal-stagger-2 text-lg text-navy-300 leading-relaxed mb-10">
+            Share a few details about your organization's strategic needs. We'll respond within 48 hours with a tailored proposal.
+          </p>
+
+          <!-- Contact Details -->
+          <div class="space-y-6">
+            <div class="reveal reveal-stagger-2 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-800 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5 text-gold-400"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-white mb-1">Office Address</p>
+                <p class="text-navy-300 text-sm leading-relaxed">37, Jimoh Balogun Street, Off CMD Road<br>Ikosi-Magodo, Lagos State, Nigeria</p>
+              </div>
+            </div>
+
+            <div class="reveal reveal-stagger-3 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-800 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5 text-gold-400"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-white mb-1">Phone</p>
+                <p class="text-navy-300 text-sm">08037262222 &bull; 08053469237</p>
+              </div>
+            </div>
+
+            <div class="reveal reveal-stagger-4 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-800 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5 text-gold-400"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-white mb-1">Email</p>
+                <p class="text-navy-300 text-sm">goldpath.ng@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="reveal reveal-stagger-4 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-800 flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5 text-gold-400"></i>
+              </div>
+              <div>
+                <p class="font-semibold text-white mb-1">Registration</p>
+                <p class="text-navy-300 text-sm">RC No: 9542195</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="reveal reveal-stagger-2">
+          <form id="contactForm" class="bg-navy-800/50 border border-navy-700 rounded-2xl p-8 lg:p-10 backdrop-blur-sm" onsubmit="event.preventDefault(); this.reset(); document.getElementById('formSuccess').classList.remove('hidden'); setTimeout(() => document.getElementById('formSuccess').classList.add('hidden'), 5000);">
+            <div id="formSuccess" class="hidden mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-xl">
+              <div class="flex items-center gap-3">
+                <i data-lucide="check-circle" class="w-5 h-5 text-green-400 shrink-0"></i>
+                <p class="text-sm text-green-300 font-medium">Thank you! We'll review your submission and respond within 48 hours.</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label for="name" class="block text-sm font-medium text-navy-200 mb-2">Full Name *</label>
+                <input type="text" id="name" name="name" required placeholder="Your name"
+                  class="form-input w-full px-4 py-3 bg-navy-900/50 border border-navy-600 rounded-xl text-white text-sm placeholder-navy-400">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-navy-200 mb-2">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="you@organization.com"
+                  class="form-input w-full px-4 py-3 bg-navy-900/50 border border-navy-600 rounded-xl text-white text-sm placeholder-navy-400">
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label for="organization" class="block text-sm font-medium text-navy-200 mb-2">Organization *</label>
+              <input type="text" id="organization" name="organization" required placeholder="Your organization's name"
+                class="form-input w-full px-4 py-3 bg-navy-900/50 border border-navy-600 rounded-xl text-white text-sm placeholder-navy-400">
+            </div>
+
+            <div class="mb-5">
+              <label for="service" class="block text-sm font-medium text-navy-200 mb-2">Service of Interest</label>
+              <select id="service" name="service"
+                class="form-input w-full px-4 py-3 bg-navy-900/50 border border-navy-600 rounded-xl text-white text-sm">
+                <option value="">Select a service...</option>
+                <option value="strategy">Strategy Development & Management Support</option>
+                <option value="capacity">Oil & Gas Capacity Development</option>
+                <option value="data">Data Analytics, AI & Digital Transformation</option>
+                <option value="cyber">Cybersecurity & Cyber Resilience</option>
+                <option value="regulatory">Regulatory Awareness, Governance & Compliance</option>
+                <option value="operations">Operational Efficiency & Performance</option>
+              </select>
+            </div>
+
+            <div class="mb-8">
+              <label for="message" class="block text-sm font-medium text-navy-200 mb-2">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your strategic consulting, training, or digital transformation needs..."
+                class="form-input w-full px-4 py-3 bg-navy-900/50 border border-navy-600 rounded-xl text-white text-sm placeholder-navy-400 resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-gold-500 text-white font-semibold rounded-xl hover:bg-gold-600 text-base">
+              Send Message
+              <i data-lucide="send" class="w-5 h-5"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-navy-950 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <a href="#hero" class="flex items-center gap-2.5 mb-6">
+            <div class="w-9 h-9 rounded-lg bg-gold-500 flex items-center justify-center">
+              <i data-lucide="compass" class="w-5 h-5 text-white"></i>
+            </div>
+            <div class="leading-none">
+              <span class="font-display font-bold text-lg text-white block">GoldPath</span>
+              <span class="text-[10px] text-navy-400 tracking-widest uppercase font-medium">Management Ltd</span>
+            </div>
+          </a>
+          <p class="text-navy-400 text-sm leading-relaxed max-w-sm mb-6">
+            We develop strategies. We build capabilities. We support transformation. We create pathways to business excellence.
+          </p>
+          <p class="text-xs text-navy-500 font-mono">RC No: 9542195</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display text-sm font-bold text-white mb-4 tracking-wide uppercase">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">About</a></li>
+            <li><a href="#services" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Services</a></li>
+            <li><a href="#clients" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Clients</a></li>
+            <li><a href="#approach" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Approach</a></li>
+            <li><a href="#contact" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-display text-sm font-bold text-white mb-4 tracking-wide uppercase">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#services" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Strategy Development</a></li>
+            <li><a href="#services" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Capacity Development</a></li>
+            <li><a href="#services" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Data Analytics & AI</a></li>
+            <li><a href="#services" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Cybersecurity</a></li>
+            <li><a href="#services" class="text-sm text-navy-400 hover:text-gold-400 transition-colors">Regulatory Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 border-t border-navy-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-navy-500">&copy; 2024 GoldPath Management Limited. All rights reserved.</p>
+        <p class="text-xs text-navy-500">Pathway to Business Excellence</p>
+      </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
+  <!-- ============ SCRIPTS ============ -->
   <script>
-    // Restore theme from localStorage
-    (function() {
-      const stored = localStorage.getItem('theme');
-      if (stored) {
-        document.documentElement.setAttribute('data-theme', stored);
-      }
-    })();
+    // Initialize Lucide icons
+    lucide.createIcons();
 
-    // Scroll shrink nav
-    const nav = document.getElementById('nav');
+    // ============ NAVBAR SCROLL ============ //
+    const navbar = document.getElementById('navbar');
 
     window.addEventListener('scroll', () => {
-      if (window.pageYOffset > 50) {
-        nav.classList.add('scrolled');
+      if (window.scrollY > 32) {
+        navbar.classList.add('shadow-lg', 'bg-white/95');
+        navbar.classList.remove('bg-white/80');
       } else {
-        nav.classList.remove('scrolled');
+        navbar.classList.remove('shadow-lg', 'bg-white/95');
+        navbar.classList.add('bg-white/80');
       }
     });
 
-    // Scroll reveal with IntersectionObserver
-    const revealElements = document.querySelectorAll('.reveal');
+    // ============ MOBILE MENU ============ //
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
 
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = mobileMenuBtn.querySelector('i, svg');
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6 text-navy-700"></i>';
+      } else {
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6 text-navy-700"></i>';
+      }
+      lucide.createIcons();
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6 text-navy-700"></i>';
+        lucide.createIcons();
+      });
+    });
+
+    // ============ SCROLL REVEAL ============ //
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('active');
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
         }
       });
     }, {
       threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+      rootMargin: '0px 0px -60px 0px'
     });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
+    // ============ STAT COUNTERS ============ //
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count);
+          const duration = 1200;
+          const start = performance.now();
+
+          function updateCounter(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased);
+            if (progress < 1) requestAnimationFrame(updateCounter);
+          }
+
+          requestAnimationFrame(updateCounter);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-value').forEach(el => counterObserver.observe(el));
+
+    // ============ ACTIVE NAV LINK ============ //
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active', 'text-navy-900');
+            if (link.getAttribute('href') === `#${entry.target.id}`) {
+              link.classList.add('active', 'text-navy-900');
+            }
           });
         }
       });
-    });
+    }, { threshold: 0.3 });
 
-    // Form validation (basic)
-    const form = document.querySelector('form');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        const inputs = form.querySelectorAll('input[required], textarea[required]');
-        let valid = true;
+    sections.forEach(section => sectionObserver.observe(section));
 
-        inputs.forEach(input => {
-          if (!input.value.trim()) {
-            valid = false;
-            input.style.borderColor = '#ef4444';
-          } else {
-            input.style.borderColor = '';
-          }
-        });
+    // ============ FORM VALIDATION ============ //
+    const contactForm = document.getElementById('contactForm');
 
-        if (valid) {
-          e.target.submit();
+    contactForm.addEventListener('submit', (e) => {
+      const requiredInputs = contactForm.querySelectorAll('input[required]');
+      let valid = true;
+
+      requiredInputs.forEach(input => {
+        if (!input.value.trim()) {
+          valid = false;
+          input.classList.add('border-red-400');
+          input.addEventListener('input', () => input.classList.remove('border-red-400'), { once: true });
         }
       });
-    }
 
-    // Preloader
-    window.addEventListener('load', () => {
-      const loader = document.getElementById('loader');
-      if (loader) {
-        loader.classList.add('hidden');
+      if (!valid) {
+        e.preventDefault();
+        e.stopPropagation();
       }
     });
-  </script>
-
-  <!-- Lucide icons script -->
-  <script>
-    lucide.createIcons();
   </script>
 </body>
 </html>
