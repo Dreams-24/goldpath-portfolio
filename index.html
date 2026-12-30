@@ -91,9 +91,14 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="relative pt-32 pb-24 md:pt-44 md:pb-36 overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-navy-950 text-white">
-    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]"></div>
-    <div class="absolute -top-40 -right-40 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <section class="relative pt-32 pb-24 md:pt-44 md:pb-36 overflow-hidden bg-slate-950 text-white">
+    <!-- Pixabay Background Video -->
+    <div class="absolute inset-0 z-0 overflow-hidden opacity-30">
+      <video autoplay loop muted playsinline class="w-full h-full object-cover">
+        <source src="https://cdn.pixabay.com/video/2020/05/25/39777-424754565_large.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-900/80"></div>
+    </div>
 
     <div class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -413,8 +418,15 @@
   </section>
 
   <!-- Clients Section -->
-  <section id="clients" class="py-20 bg-slate-900 text-white">
-    <div class="max-w-7xl mx-auto px-6 text-center">
+  <section id="clients" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 z-0 opacity-15 overflow-hidden">
+      <video autoplay loop muted playsinline class="w-full h-full object-cover">
+        <source src="https://cdn.pixabay.com/video/2016/09/20/5245-183567794_large.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-slate-900/90"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
       <h2 class="text-amber-400 font-semibold text-xs uppercase tracking-widest mb-4">Trusted Industry Stakeholders</h2>
       <h3 class="text-2xl sm:text-3xl font-bold tracking-tight mb-12">Major Clients &amp; Regulatory Institutions</h3>
 
